@@ -2,22 +2,24 @@ import React from "react";
 import MetricCard from "./components/MetricCard";
 import Navbar from "./components/Navbar";
 import Sidebar from "./components/Sidebar";
+import "./App.css";
 
 function App() {
   return (
-    <div>
-      <Navbar />
+    <div className="app-container">
+      
       <Sidebar />
-      <div style={{
-        marginLeft: "220px", // leaves space for the sidebar
-        display: "flex",
-        justifyContent: "center",
-        marginTop: "50px"
-      }}>
-        <MetricCard title="Temperature" value={72} unit="°C" />
-        <MetricCard title="Pressure" value={101} unit="kPa" />
-        <MetricCard title="Flow Rate" value={30} unit="L/s" />
+
+      <div className="main-area">
+        <Navbar />
+
+        <div className="dashboard-content">
+          <MetricCard title="Temperature" value={72} unit="°C" />
+          <MetricCard title="Pressure" value={101} unit="kPa" />
+          <MetricCard title="Flow Rate" value={30} unit="L/s" />
+        </div>
       </div>
+
     </div>
   );
 }
