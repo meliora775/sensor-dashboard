@@ -1,8 +1,10 @@
 import React from "react";
 
-function Sidebar() {
+function Sidebar({ sidebarOpen }) {
+
   return (
-    <div className="sidebar">
+    <div className={`sidebar ${sidebarOpen ? "open" : ""}`}>
+
       <h2>Dashboard</h2>
 
       <ul>
@@ -11,6 +13,7 @@ function Sidebar() {
         <li>Pressure</li>
         <li>Flow Rate</li>
       </ul>
+
     </div>
   );
 }

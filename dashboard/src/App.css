@@ -1,7 +1,12 @@
+html, body, #root{
+  height: 100%;
+  margin: 0;
+}
+
 /* entire app layout */
 .app-container{
   display: flex;
-  height: 100vh;
+  min-height: 100vh;
 }
 
 /* sidebar */
@@ -10,7 +15,6 @@
   background: #1f2937;
   color: white;
   padding: 20px;
-  min-height: 100vh;
 }
 
 /* right side of the dashboard */
@@ -27,7 +31,9 @@
   color: white;
   display: flex;
   align-items: center;
-  padding: 0 20px;
+  padding: 15px 20px;
+  position: relative;
+  z-index: 1100;
 }
 
 /* dashboard area */
@@ -37,4 +43,56 @@
   display: flex;
   flex-wrap: wrap;
   gap: 20px;
+  justify-content: center;
+}
+
+/* Styling the hamburger menu button */
+.hamburger{
+  font-size: 22px;
+  background: none;
+  border: none;
+  color: white;
+  margin-right: 15px;
+  cursor: pointer;
+
+  display: none;
+}
+
+/* mobile sidebar behaviour */
+
+@media (max-width: 768px){
+
+  .hamburger{
+    display: block;
+  }
+
+  .sidebar{
+    position: fixed;
+    top: 0;
+    left: -220px;
+    height: 100vh;
+    width: 220px;
+    transition: left 0.3s ease;
+    z-index: 1000;
+  }
+
+  .sidebar.open{
+    left: 0;
+  }
+
+  .sidebar{
+    position: fixed;
+    top: 0;
+    left: -100%;
+    width: 220px;
+    height: 100vh;
+    background: #1f2937;
+    transition: left 0.3s ease;
+    z-index: 1000;
+  }
+
+  .sidebar.open{
+    left: 0;
+  }
+
 }

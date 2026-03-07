@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import MetricCard from "./components/MetricCard";
 import Navbar from "./components/Navbar";
 import Sidebar from "./components/Sidebar";
@@ -6,13 +6,18 @@ import ChartPanel from "./components/ChartPanel";
 import "./App.css";
 
 function App() {
+
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+
   return (
     <div className="app-container">
       
-      <Sidebar />
+      <Sidebar sidebarOpen={sidebarOpen} />
 
       <div className="main-area">
-        <Navbar />
+
+        <Navbar toggleSidebar={() => setSidebarOpen(!sidebarOpen)} />
+
         {/* Area for the metric cards */}
         <div className="dashboard-content">
           <MetricCard title="Temperature" value={72} unit="°C" />
