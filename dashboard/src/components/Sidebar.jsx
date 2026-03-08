@@ -7,11 +7,11 @@ function Sidebar({ sidebarOpen }) {
 
       <h2>Dashboard</h2>
 
-      <ul>
-        <li>Home</li>
-        <li>Temperature</li>
-        <li>Pressure</li>
-        <li>Flow Rate</li>
+      <ul className="sidebar-list">
+        <li><a>Home</a></li>
+        <li><a>Temperature</a></li>
+        <li><a>Pressure</a></li>
+        <li><a>Flow Rate</a></li>
       </ul>
 
     </div>
