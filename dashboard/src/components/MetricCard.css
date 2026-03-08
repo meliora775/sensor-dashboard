@@ -1,6 +1,8 @@
 .metric-card{
-  background: white;
+  background: #14181c;
   border-radius: 10px;
+  border: 1px solid #2a313c;
+  border-bottom: 3px solid green;
   padding: 20px;
   width: 220px;
   height: 120px;
@@ -9,28 +11,29 @@
   flex-direction: column;
   justify-content: space-between;
 
-  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+  box-shadow: 0 4px 10px -4px rgba(0,0,0,0.4);
 
   transition: transform 0.2s;
 }
 
 .metric-card:hover{
   transform: translateY(-4px);
+  background-color: #1e2329;
 }
 
 .metric-title{
   font-size: 16px;
-  color: #555;
+  color: #fff;
 }
 
 .metric-value{
   font-size: 32px;
   font-weight: bold;
-  color: #111;
+  color: #fff;
 }
 
 .metric-unit{
   font-size: 16px;
   margin-left: 6px;
-  color: #666;
+  color: #c5c2c2;
 }

@@ -6,7 +6,8 @@ function ChartPanel({ title, dataKey, data }) {
 
   return (
     <div style={{
-      background: "white",
+      background: "rgb(20, 24, 28)",
+      color: "white",
       padding: "20px",
       borderRadius: "10px",
       boxShadow: "0 4px 10px rgba(0,0,0,0.08)",
@@ -17,7 +18,7 @@ function ChartPanel({ title, dataKey, data }) {
 
       <ResponsiveContainer width="100%" height={250}>
         <LineChart data={data}>
-          <CartesianGrid stroke="#ccc" />
+          <CartesianGrid stroke="#2a313c" />
           <XAxis dataKey="time" />
           <YAxis />
           <Tooltip />
@@ -25,7 +26,7 @@ function ChartPanel({ title, dataKey, data }) {
           <Line
             type="monotone"
             dataKey={dataKey}
-            stroke="#2563eb"
+            stroke="#f97316"
             strokeWidth={3}
           />
 
