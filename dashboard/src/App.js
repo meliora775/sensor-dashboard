@@ -1,9 +1,10 @@
-import React, { useState } from "react";
 import MetricCard from "./components/MetricCard";
 import Navbar from "./components/Navbar";
 import Sidebar from "./components/Sidebar";
 import ChartPanel from "./components/ChartPanel";
 import "./App.css";
+import React, { useState } from "react";
+import { useEffect } from "react";
 
 const sensorData = [
   { time: "10:00", temperature: 70, pressure: 100 },
@@ -13,9 +14,35 @@ const sensorData = [
   { time: "10:20", temperature: 74, pressure: 101 }
 ];
 
+// Sensor data for current values
+
+
 function App() {
 
   const [sidebarOpen, setSidebarOpen] = useState(false);
+
+  const [sensors, setSensors] = useState ({
+    temperature: 72,
+    pressure: 101,
+    flow: 30
+  });
+
+  // Simulated sensor data
+  useEffect(() => {
+
+    const interval = setInterval(() => {
+
+      setSensors(prev => ({
+        temperature: prev.temperature + (Math.random()*2 -1),
+        pressure: prev.pressure + (Math.random()*2 -1),
+        flow: prev.flow + (Math.random()*2 -1)
+      }));
+
+      return () => clearInterval(interval);
+
+    }, 3000);
+
+  }, []);
 
   return (
     <div className="app-container">
@@ -28,9 +55,9 @@ function App() {
 
         {/* Area for the metric cards */}
         <div className="dashboard-content">
-          <MetricCard title="Temperature" value={72} unit="°C" />
-          <MetricCard title="Pressure" value={101} unit="kPa" />
-          <MetricCard title="Flow Rate" value={30} unit="L/s" />
+          <MetricCard title="Temperature" value={sensors.temperature} unit="°C" />
+          <MetricCard title="Pressure" value={sensors.pressure} unit="kPa" />
+          <MetricCard title="Flow Rate" value={sensors.flow} unit="L/s" />
 
           <ChartPanel
             title="Temperature Trend"
