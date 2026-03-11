@@ -14,35 +14,35 @@ const sensorData = [
   { time: "10:20", temperature: 74, pressure: 101 }
 ];
 
-// Sensor data for current values
 
-
+// Dashboard and use states and effects
 function App() {
 
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
+// Sensor data for current values
   const [sensors, setSensors] = useState ({
-    temperature: 72,
-    pressure: 101,
-    flow: 30
+      temperature: 72,
+      pressure: 101,
+      flow: 30
   });
 
   // Simulated sensor data
   useEffect(() => {
 
-    const interval = setInterval(() => {
+  const interval = setInterval(() => {
 
-      setSensors(prev => ({
-        temperature: prev.temperature + (Math.random()*2 -1),
-        pressure: prev.pressure + (Math.random()*2 -1),
-        flow: prev.flow + (Math.random()*2 -1)
-      }));
+    setSensors(prev => ({
+      temperature: Number((prev.temperature + (Math.random()*2 - 1)).toFixed(1)),
+      pressure: Number((prev.pressure + (Math.random()*2 - 1)).toFixed(1)),
+      flow: Number((prev.flow + (Math.random()*2 - 1)).toFixed(1))
+    }));
 
-      return () => clearInterval(interval);
+  }, 3000);
 
-    }, 3000);
+  return () => clearInterval(interval);
 
-  }, []);
+}, []);
 
   return (
     <div className="app-container">
