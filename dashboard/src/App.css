@@ -46,7 +46,7 @@ li {
   margin-left: 220px;
   margin-top: 60px;
 
-  padding: 20px;
+  padding: 20px 40px;
 
   min-height: calc(100vh - 60px);
 }

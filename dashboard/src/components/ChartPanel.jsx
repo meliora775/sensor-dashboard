@@ -11,7 +11,7 @@ function ChartPanel({ title, dataKey, data }) {
       padding: "20px",
       borderRadius: "10px",
       boxShadow: "0 4px 10px rgba(0,0,0,0.08)",
-      width: "90%",
+      width: "100%",
       minWidth: "300px",
       flex: "1 1 450px"
     }}>
