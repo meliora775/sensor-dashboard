@@ -141,18 +141,18 @@ function App() {
           />
 
           <ChartPanel
-            title="Temperature Trend"
-            dataKey="temperature"
-            data={sensorData}
-            unit="°C"
-          />
+              title="Temperature Trend"
+              dataKey="temperature"
+              data={sensorData}
+              unit="°C"
+            />
 
-          <ChartPanel
-            title="Pressure Trend"
-            dataKey="pressure"
-            data={sensorData}
-            unit="kPa"
-          />
+            <ChartPanel
+              title="Pressure Trend"
+              dataKey="pressure"
+              data={sensorData}
+              unit="kPa"
+            />
 
           {/* Timestamp Panel - NOW OUTSIDE alerts panel */}
           <div className="timestamp-panel">
