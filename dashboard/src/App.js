@@ -78,7 +78,7 @@ function App() {
             title="Pressure" 
             value={sensors.pressure} 
             unit="kPa"
-            status={getSensorStatus(sensors.pressure, 78, 90)}
+            status={getSensorStatus(sensors.pressure, 100, 115)}
             />
 
           <MetricCard 

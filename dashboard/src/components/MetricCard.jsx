@@ -20,13 +20,20 @@ function MetricCard({ title, value, unit, status }) {
       </div>
 
 {/* Sensor indicator */}
-      <div
-        style={{
-        width: "10px",
-        height: "10px",
-        borderRadius: "50%",
-        backgroundColor: statusColors[status]
-        }}>
+      <div style={{ display: "flex", alignItems: "center", gap: "6px", marginTop: "6px" }}>
+        <div
+          style={{
+          width: "10px",
+          height: "10px",
+          borderRadius: "50%",
+          backgroundColor: statusColors[status]
+          }}>
+        </div>
+
+         <span style={{ fontSize: "16px", color: statusColors[status] }}>
+          {status}  
+        </span> 
+
       </div>
 
     </div>
