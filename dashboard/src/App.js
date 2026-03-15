@@ -7,6 +7,14 @@ import React, { useState } from "react";
 import { useEffect } from "react";
 
 
+// Sensors indicator and alert for temperature
+function getSensorStatus(value, warningLimit, criticalLimit) {
+  if (value > criticalLimit) return "Critical";
+  if (value > warningLimit) return "Warning";
+  return "Normal";
+}
+
+
 // Dashboard, use states and effects
 function App() {
 
@@ -59,9 +67,26 @@ function App() {
 
         {/* Area for the metric cards */}
         <div className="dashboard-content">
-          <MetricCard title="Temperature" value={sensors.temperature} unit="°C" />
-          <MetricCard title="Pressure" value={sensors.pressure} unit="kPa" />
-          <MetricCard title="Flow Rate" value={sensors.flow} unit="L/s" />
+          <MetricCard 
+            title="Temperature" 
+            value={sensors.temperature} 
+            unit="°C"
+            status={getSensorStatus(sensors.temperature, 70, 85)} 
+          />
+
+          <MetricCard 
+            title="Pressure" 
+            value={sensors.pressure} 
+            unit="kPa"
+            status={getSensorStatus(sensors.pressure, 78, 90)}
+            />
+
+          <MetricCard 
+          title="Flow Rate" 
+          value={sensors.flow} 
+          unit="L/s" 
+          status={getSensorStatus(sensors.flow, 32, 36)}
+          />
 
           <ChartPanel
             title="Temperature Trend"
@@ -80,6 +105,7 @@ function App() {
 
     </div>
   );
+
 }
 
 export default App;

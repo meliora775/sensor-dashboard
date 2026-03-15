@@ -11,6 +11,7 @@ function Sidebar({ sidebarOpen }) {
         <li><a>Home</a></li>
         <li><a>Temperature</a></li>
         <li><a>Pressure</a></li>
+        <li><a>Flow Rate</a></li>
         <li><a>Alerts</a></li>
       </ul>
 

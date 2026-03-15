@@ -1,7 +1,15 @@
 import React from "react";
 import "./MetricCard.css";
 
-function MetricCard({ title, value, unit }) {
+const statusColors = {
+    Normal: "#16a34a",
+    Warning: "#f59e0b",
+    Critical: "#dc2626"
+}
+
+function MetricCard({ title, value, unit, status }) {
+
+  
   return (
     <div className="metric-card">
       <h3 className="metric-title">{title}</h3>
@@ -10,6 +18,17 @@ function MetricCard({ title, value, unit }) {
         {value}
         <span className="metric-unit">{unit}</span>
       </div>
+
+{/* Sensor indicator */}
+      <div
+        style={{
+        width: "10px",
+        height: "10px",
+        borderRadius: "50%",
+        backgroundColor: statusColors[status]
+        }}>
+      </div>
+
     </div>
   );
 }
