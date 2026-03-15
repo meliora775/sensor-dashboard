@@ -94,6 +94,19 @@ li {
   display: none;
 }
 
+/* Timestamp for alert panel */
+.timestamp-panel {
+  background-color: #14181c;
+  padding: 12px 20px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  color: #9aa8b9;
+  font-size: 14px;
+  border-left: 3px solid #3b82f6;
+  width: 100%;
+}
+
+/* Alerts Panel */
 .alerts-panel {
   background-color: #14181c;
   padding: 20px;

@@ -58,11 +58,11 @@ function App() {
   // Real-time use state and effect for metric cards and chart panel
   const [sensorData, setSensorData] = useState([]); // stores last 30 readings
   const [alerts, setAlerts] = useState([]); // use state for alerts 
+  const [lastUpdated, setLastUpdated] = useState(new Date().toLocaleTimeString());
 
   
   useEffect(() => {
-    const interval = setInterval(() => {
-
+  const interval = setInterval(() => {
     setSensors(prev => {
       const newReading = {
         temperature: Number((prev.temperature + (Math.random()*2 - 1)).toFixed(1)),
@@ -70,26 +70,24 @@ function App() {
         flow: Number((prev.flow + (Math.random()*2 - 1)).toFixed(1))
       };
 
-      setSensors(newReading);
       setAlerts(generateAlerts(newReading));
+      setLastUpdated(new Date().toLocaleTimeString()); // Add this line
 
-
-      // update chart history
-    setSensorData(prevData => {
-        const updated = [...prevData, { time: (prevData.length + 1).toString(), ...newReading }];
+      setSensorData(prevData => {
+        const updated = [...prevData, { 
+          time: new Date().toLocaleTimeString(), 
+          ...newReading 
+        }];
         if (updated.length > 30) updated.shift();
         return updated;
       });
 
       return newReading;
     });
+  }, 3000);
 
-    
-      }, 3000);
-
-    return () => clearInterval(interval);
-
-  }, []);
+  return () => clearInterval(interval);
+}, []);
   
 
   // Dashboard Layout
@@ -141,6 +139,10 @@ function App() {
 
             <h3>System Alerts</h3>
 
+
+            <div className="timestamp-panel">
+              Last Updated: {lastUpdated}
+            </div>
             {alerts.length === 0 ? (
               <p style={{ color: "green" }}>No Alerts</p>
             ) : (
