@@ -14,6 +14,35 @@ function getSensorStatus(value, warningLimit, criticalLimit) {
   return "Normal";
 }
 
+// Alerts for temperature, pressure and flow rate
+function generateAlerts(sensors) {
+  const newAlerts = [];
+
+  if (getSensorStatus(sensors.temperature, 75, 85) === "Warning") {
+    newAlerts.push("⚠ Temperature approaching critical level")
+  }
+  if (getSensorStatus(sensors.temperature, 75, 85) === "Critical") {
+    newAlerts.push("⚠ Temperature exceeded safe limit")
+  }
+
+  if (getSensorStatus(sensors.pressure, 100, 115) === "Warning") {
+    newAlerts.push("⚠ Pressure approaching critical level")
+  }
+  if (getSensorStatus(sensors.pressure, 100, 115) === "Critical") {
+    newAlerts.push("⚠ Pressure exceeded safe limit")
+  }
+
+  if (getSensorStatus(sensors.flow, 32, 36) === "Warning") {
+    newAlerts.push("⚠ Flow Rate approaching critical level")
+  }
+  if (getSensorStatus(sensors.flow, 32, 36) === "Critical") {
+    newAlerts.push("⚠ Flow Rate exceeded critical level")
+  }
+
+  return newAlerts;
+
+}
+
 
 // Dashboard, use states and effects
 function App() {
@@ -26,8 +55,11 @@ function App() {
     flow: 30
   });
 
+  // Real-time use state and effect for metric cards and chart panel
   const [sensorData, setSensorData] = useState([]); // stores last 30 readings
+  const [alerts, setAlerts] = useState([]); // use state for alerts 
 
+  
   useEffect(() => {
     const interval = setInterval(() => {
 
@@ -37,6 +69,10 @@ function App() {
         pressure: Number((prev.pressure + (Math.random()*2 - 1)).toFixed(1)),
         flow: Number((prev.flow + (Math.random()*2 - 1)).toFixed(1))
       };
+
+      setSensors(newReading);
+      setAlerts(generateAlerts(newReading));
+
 
       // update chart history
     setSensorData(prevData => {
@@ -48,12 +84,13 @@ function App() {
       return newReading;
     });
 
+    
       }, 3000);
 
     return () => clearInterval(interval);
 
   }, []);
-
+  
 
   // Dashboard Layout
   return (
@@ -71,7 +108,7 @@ function App() {
             title="Temperature" 
             value={sensors.temperature} 
             unit="°C"
-            status={getSensorStatus(sensors.temperature, 70, 85)} 
+            status={getSensorStatus(sensors.temperature, 75, 85)} 
           />
 
           <MetricCard 
@@ -99,6 +136,21 @@ function App() {
             dataKey="pressure"
             data={sensorData}
           />
+
+          <div className="alerts-panel">
+
+            <h3>System Alerts</h3>
+
+            {alerts.length === 0 ? (
+              <p style={{ color: "green" }}>No Alerts</p>
+            ) : (
+              alerts.map((alerts, index) => (
+                <p key={index}>{alerts}</p>
+              ))
+            )}
+
+          </div>
+
         </div>
         
       </div>

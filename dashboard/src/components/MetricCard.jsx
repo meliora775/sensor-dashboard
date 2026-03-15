@@ -30,7 +30,7 @@ function MetricCard({ title, value, unit, status }) {
           }}>
         </div>
 
-         <span style={{ fontSize: "16px", color: statusColors[status] }}>
+         <span style={{ fontSize: "14px", color: statusColors[status] }}>
           {status}  
         </span> 
 
