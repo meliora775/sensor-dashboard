@@ -58,36 +58,53 @@ function App() {
   // Real-time use state and effect for metric cards and chart panel
   const [sensorData, setSensorData] = useState([]); // stores last 30 readings
   const [alerts, setAlerts] = useState([]); // use state for alerts 
-  const [lastUpdated, setLastUpdated] = useState(new Date().toLocaleTimeString());
 
-  
+  // Use state for timestamps
+  const [lastUpdated, setLastUpdated] = useState(new Date()); // Store Date object
+  const [currentTime, setCurrentTime] = useState(new Date());
+
+  // useEffect for live clock (updates every second)
   useEffect(() => {
-  const interval = setInterval(() => {
-    setSensors(prev => {
-      const newReading = {
-        temperature: Number((prev.temperature + (Math.random()*2 - 1)).toFixed(1)),
-        pressure: Number((prev.pressure + (Math.random()*2 - 1)).toFixed(1)),
-        flow: Number((prev.flow + (Math.random()*2 - 1)).toFixed(1))
-      };
+    const clockInterval = setInterval(() => {
+      setCurrentTime(new Date());
+    }, 1000);
+    
+    return () => clearInterval(clockInterval);
+  }, []);
 
-      setAlerts(generateAlerts(newReading));
-      setLastUpdated(new Date().toLocaleTimeString()); // Add this line
+  // useEffect for real-time sensor data updates (every 3 seconds)
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setSensors(prev => {
+        const newReading = {
+          temperature: Number((prev.temperature + (Math.random()*2 - 1)).toFixed(1)),
+          pressure: Number((prev.pressure + (Math.random()*2 - 1)).toFixed(1)),
+          flow: Number((prev.flow + (Math.random()*2 - 1)).toFixed(1))
+        };
 
-      setSensorData(prevData => {
-        const updated = [...prevData, { 
-          time: new Date().toLocaleTimeString(), 
-          ...newReading 
-        }];
-        if (updated.length > 30) updated.shift();
-        return updated;
+        // Generate alerts based on new reading
+        const newAlerts = generateAlerts(newReading);
+        setAlerts(newAlerts);
+        
+        // Update timestamp
+        setLastUpdated(new Date());
+
+        // Update chart history
+        setSensorData(prevData => {
+          const updated = [...prevData, { 
+            time: new Date().toLocaleTimeString(), 
+            ...newReading 
+          }];
+          if (updated.length > 30) updated.shift();
+          return updated;
+        });
+
+        return newReading;
       });
+    }, 3000);
 
-      return newReading;
-    });
-  }, 3000);
-
-  return () => clearInterval(interval);
-}, []);
+    return () => clearInterval(interval);
+  }, []);
   
 
   // Dashboard Layout
@@ -114,13 +131,13 @@ function App() {
             value={sensors.pressure} 
             unit="kPa"
             status={getSensorStatus(sensors.pressure, 100, 115)}
-            />
+          />
 
           <MetricCard 
-          title="Flow Rate" 
-          value={sensors.flow} 
-          unit="L/s" 
-          status={getSensorStatus(sensors.flow, 32, 36)}
+            title="Flow Rate" 
+            value={sensors.flow} 
+            unit="L/s" 
+            status={getSensorStatus(sensors.flow, 32, 36)}
           />
 
           <ChartPanel
@@ -135,22 +152,35 @@ function App() {
             data={sensorData}
           />
 
-          <div className="alerts-panel">
-
-            <h3>System Alerts</h3>
-
-
-            <div className="timestamp-panel">
-              Last Updated: {lastUpdated}
+          {/* Timestamp Panel - NOW OUTSIDE alerts panel */}
+          <div className="timestamp-panel">
+            <div className="timestamp-row">
+              <span className="timestamp-label">Current Time:</span>
+              <span className="timestamp-value">{currentTime.toLocaleTimeString()}</span>
             </div>
+            <div className="timestamp-row">
+              <span className="timestamp-label">Last Sensor Update:</span>
+              <span className="timestamp-value">{lastUpdated.toLocaleTimeString()}</span>
+            </div>
+            <div className="timestamp-status">
+              {new Date() - lastUpdated > 5000 ? (
+                <span className="status-stale">⚠ Data may be stale</span>
+              ) : (
+                <span className="status-fresh">● Live</span>
+              )}
+            </div>
+          </div>
+
+          {/* Alerts Panel */}
+          <div className="alerts-panel">
+            <h3>System Alerts</h3>
             {alerts.length === 0 ? (
-              <p style={{ color: "green" }}>No Alerts</p>
+              <p style={{ color: "#10b981" }}>✅ All systems normal</p>
             ) : (
-              alerts.map((alerts, index) => (
-                <p key={index}>{alerts}</p>
+              alerts.map((alert, index) => (
+                <p key={index} style={{ color: "#f59e0b" }}>{alert}</p>
               ))
             )}
-
           </div>
 
         </div>
