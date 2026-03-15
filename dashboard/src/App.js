@@ -74,37 +74,34 @@ function App() {
 
   // useEffect for real-time sensor data updates (every 3 seconds)
   useEffect(() => {
-    const interval = setInterval(() => {
-      setSensors(prev => {
-        const newReading = {
-          temperature: Number((prev.temperature + (Math.random()*2 - 1)).toFixed(1)),
-          pressure: Number((prev.pressure + (Math.random()*2 - 1)).toFixed(1)),
-          flow: Number((prev.flow + (Math.random()*2 - 1)).toFixed(1))
-        };
-
-        // Generate alerts based on new reading
-        const newAlerts = generateAlerts(newReading);
-        setAlerts(newAlerts);
+    const fetchSensorData = async () => {
+      try {
+        const response = await fetch('http://localhost:5000/api/sensors');
+        const data = await response.json();
         
-        // Update timestamp
+        setSensors(data);
+        setAlerts(generateAlerts(data));
         setLastUpdated(new Date());
-
-        // Update chart history
+        
         setSensorData(prevData => {
           const updated = [...prevData, { 
             time: new Date().toLocaleTimeString(), 
-            ...newReading 
+            ...data 
           }];
           if (updated.length > 30) updated.shift();
           return updated;
         });
+      } catch (error) {
+        console.error('Error fetching sensor data:', error);
+      }
+    };
 
-        return newReading;
-      });
-    }, 3000);
+    // Fetch immediately, then every 3 seconds
+    fetchSensorData();
+    const interval = setInterval(fetchSensorData, 3000);
 
     return () => clearInterval(interval);
-  }, []);
+}, []);
   
 
   // Dashboard Layout
