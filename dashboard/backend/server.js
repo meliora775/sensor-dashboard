@@ -1,12 +1,12 @@
-// Import 
+// Import packages
 const express = require('express');
 const cors = require('cors');
 
-// Create the express app
+// Create express app
 const app = express();
-const PORT = 5000;
+const PORT = process.env.PORT || 5000;  // Use environment port for deployment
 
-// Use cors 
+// Use cors
 app.use(cors());
 
 // Test route
@@ -14,19 +14,7 @@ app.get('/', (req, res) => {
   res.json({ message: 'Backend is working!' });
 });
 
-// Start the server
-app.listen(PORT, () => {
-  console.log(`Server running on http://localhost:${PORT}`);
-});
-
-app.use(cors());
-
-// Test route (keep this)
-app.get('/', (req, res) => {
-  res.json({ message: 'Backend is working!' });
-});
-
-// NEW: Sensor data route
+// Sensor data route
 app.get('/api/sensors', (req, res) => {
   // Generate random sensor values
   const sensors = {
@@ -38,6 +26,7 @@ app.get('/api/sensors', (req, res) => {
   res.json(sensors);
 });
 
+// Start server
 app.listen(PORT, () => {
-  console.log(`Server running on http://localhost:${PORT}`);
+  console.log(`Server running on port ${PORT}`);
 });
