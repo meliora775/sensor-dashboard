@@ -43,6 +43,11 @@ body {
   display: none;
 }
 
+.sidebar a {
+  color: #9aa8b9;
+  text-decoration: none;
+}
+
 /* Only show overlay on mobile when sidebar is open */
 @media (max-width: 768px) {
   .sidebar-overlay {
