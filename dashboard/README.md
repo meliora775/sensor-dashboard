@@ -1,70 +1,95 @@
-# Getting Started with Create React App
+# Sensor Monitoring Dashboard
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A real-time sensor monitoring dashboard that displays temperature, pressure, and flow rate data with live charts and alerts. Built with React and Node.js
 
-## Available Scripts
+## 🚀 Live Demo
 
-In the project directory, you can run:
+[Add your Vercel link here after deployment]
 
-### `npm start`
+## 📋 Features
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- **Real-time sensor data** - Updates every 3 seconds
+- **Interactive charts** - Visualize temperature and pressure trends
+- **Alert system** - Warning and critical alerts for sensor thresholds
+- **Responsive design** - Works on desktop and mobile
+- **REST API** - Backend serves data via Express
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## 🛠️ Tech Stack
 
-### `npm test`
+### Frontend
+- React 19
+- Recharts (for data visualization)
+- CSS3 (custom styling)
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+### Backend
+- Node.js
+- Express
+- REST API architecture
 
-### `npm run build`
+## 📊 Sensor Thresholds
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+| Sensor | Normal | Warning | Critical |
+|--------|--------|---------|----------|
+| Temperature | < 75°C | 75-85°C | > 85°C |
+| Pressure | < 100 kPa | 100-115 kPa | > 115 kPa |
+| Flow Rate | < 32 L/s | 32-36 L/s | > 36 L/s |
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## 🏃♂️ Run Locally
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+### Prerequisites
+- Node.js (v18 or higher)
+- npm
 
-### `npm run eject`
+### Backend Setup
+```bash
+cd backend
+npm install
+npm start
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+Backend runs on http://localhost:5000
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+Frontend Setup
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+npm install
+npm start
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+Frontend runs on http://localhost:3000
 
-## Learn More
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
 
-To learn React, check out the [React documentation](https://reactjs.org/).
 
-### Code Splitting
+Project Structure
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+sensor-dashboard/
+├── backend/
+│   ├── server.js
+│   └── package.json
+├── src/
+│   ├── components/
+│   │   ├── MetricCard.js
+│   │   ├── ChartPanel.js
+│   │   ├── Navbar.js
+│   │   └── Sidebar.js
+│   ├── App.js
+│   ├── App.css
+│   └── index.js
+└── package.json
 
-### Analyzing the Bundle Size
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+Future Improvements
+•   **Sidebar** - Work on sidebar entering into dashboard content on small screens 
+•	WebSocket integration for true real-time data
+•	Database storage for historical trends
+•	User authentication
+•	Dark/light theme toggle
 
-### Making a Progressive Web App
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+Author
 
-### Advanced Configuration
+Ogunkoya Oluwatomisin Elohor
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
 
-### Deployment
+License 
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+MIT
 
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)

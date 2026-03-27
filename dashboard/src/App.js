@@ -108,7 +108,15 @@ function App() {
   return (
     <div className="app-container">
       
-      <Sidebar sidebarOpen={sidebarOpen} />
+      <Sidebar sidebarOpen={sidebarOpen} setSidebarOpen={setSidebarOpen} />
+
+      {/* Overlay - only visible on mobile when sidebar is open */}
+      {sidebarOpen && (
+        <div 
+          className="sidebar-overlay" 
+          onClick={() => setSidebarOpen(false)}
+        ></div>
+      )}
 
       <div className="main-area">
 
@@ -116,26 +124,39 @@ function App() {
 
         {/* Area for the metric cards */}
         <div className="dashboard-content">
-          <MetricCard 
-            title="Temperature" 
-            value={sensors.temperature} 
-            unit="°C"
-            status={getSensorStatus(sensors.temperature, 75, 85)} 
-          />
 
-          <MetricCard 
-            title="Pressure" 
-            value={sensors.pressure} 
-            unit="kPa"
-            status={getSensorStatus(sensors.pressure, 100, 115)}
-          />
+          {/* Home Anchor */}
+          <div id="home"></div>
 
-          <MetricCard 
-            title="Flow Rate" 
-            value={sensors.flow} 
-            unit="L/s" 
-            status={getSensorStatus(sensors.flow, 32, 36)}
-          />
+          {/* Temperature Card */}
+          <div id="temperature">
+            <MetricCard 
+              title="Temperature" 
+              value={sensors.temperature} 
+              unit="°C"
+              status={getSensorStatus(sensors.temperature, 75, 85)} 
+            />
+          </div>
+
+          {/* Pressure Card */}
+          <div id="pressure">
+            <MetricCard 
+              title="Pressure" 
+              value={sensors.pressure} 
+              unit="kPa"
+              status={getSensorStatus(sensors.pressure, 100, 115)}
+            />
+          </div>
+
+          {/* Flow Rate Card */}
+          <div id="flow">
+            <MetricCard 
+              title="Flow Rate" 
+              value={sensors.flow} 
+              unit="L/s" 
+              status={getSensorStatus(sensors.flow, 32, 36)}
+            />
+          </div>
 
           <ChartPanel
               title="Temperature Trend"
@@ -171,15 +192,17 @@ function App() {
           </div>
 
           {/* Alerts Panel */}
-          <div className="alerts-panel">
-            <h3>System Alerts</h3>
-            {alerts.length === 0 ? (
-              <p style={{ color: "#10b981" }}>✅ All systems normal</p>
-            ) : (
-              alerts.map((alert, index) => (
-                <p key={index} style={{ color: "#f59e0b" }}>{alert}</p>
-              ))
-            )}
+          <div id="alerts">
+            <div className="alerts-panel">
+              <h3>System Alerts</h3>
+              {alerts.length === 0 ? (
+                <p style={{ color: "#10b981" }}>✅ All systems normal</p>
+              ) : (
+                alerts.map((alert, index) => (
+                  <p key={index} style={{ color: "#f59e0b" }}>{alert}</p>
+                ))
+              )}
+            </div>
           </div>
 
         </div>

@@ -7,7 +7,7 @@ const statusColors = {
     Critical: "#dc2626"
 }
 
-function MetricCard({ title, value, unit, status }) {
+function MetricCard({ title, value, unit, status, id }) {
 
   
   return (

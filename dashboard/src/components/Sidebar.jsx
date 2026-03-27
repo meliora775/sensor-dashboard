@@ -1,6 +1,18 @@
 import React from "react";
 
-function Sidebar({ sidebarOpen }) {
+function Sidebar({ sidebarOpen, setSidebarOpen }) {
+
+  // Function to scroll to section
+  const scrollToSection = (sectionId) => {
+    const element = document.getElementById(sectionId);
+    if (element) {
+      element.scrollIntoView({ behavior: "smooth" });
+    }
+    // Close sidebar on mobile after click
+    if (window.innerWidth <= 768) {
+      setSidebarOpen(false);
+    }
+  };
 
   return (
     <div className={`sidebar ${sidebarOpen ? "open" : ""}`}>
@@ -8,11 +20,11 @@ function Sidebar({ sidebarOpen }) {
       <h2>Dashboard</h2>
 
       <ul className="sidebar-list">
-        <li><a>Home</a></li>
-        <li><a>Temperature</a></li>
-        <li><a>Pressure</a></li>
-        <li><a>Flow Rate</a></li>
-        <li><a>Alerts</a></li>
+        <li><a onClick={() => scrollToSection("home")}>Home</a></li>
+        <li><a onClick={() => scrollToSection("temperature")}>Temperature</a></li>
+        <li><a onClick={() => scrollToSection("pressure")}>Pressure</a></li>
+        <li><a onClick={() => scrollToSection("flow")}>Flow Rate</a></li>
+        <li><a onClick={() => scrollToSection("alerts")}>Alerts</a></li>
       </ul>
 
     </div>
