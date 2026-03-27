@@ -16,11 +16,11 @@ function Sidebar({ sidebarOpen, setSidebarOpen }) {
     <div className={`sidebar ${sidebarOpen ? "open" : ""}`}>
       <h2>Dashboard</h2>
       <ul className="sidebar-list">
-        <li><button onClick={() => scrollToSection("home")} className="sidebar-link">Home</button></li>
-        <li><button onClick={() => scrollToSection("temperature")} className="sidebar-link">Temperature</button></li>
-        <li><button onClick={() => scrollToSection("pressure")} className="sidebar-link">Pressure</button></li>
-        <li><button onClick={() => scrollToSection("flow")} className="sidebar-link">Flow Rate</button></li>
-        <li><button onClick={() => scrollToSection("alerts")} className="sidebar-link">Alerts</button></li>
+        <li><a onClick={() => scrollToSection("home")} className="sidebar-link">Home</a></li>
+        <li><a onClick={() => scrollToSection("temperature")} className="sidebar-link">Temperature</a></li>
+        <li><a onClick={() => scrollToSection("pressure")} className="sidebar-link">Pressure</a></li>
+        <li><a onClick={() => scrollToSection("flow")} className="sidebar-link">Flow Rate</a></li>
+        <li><a onClick={() => scrollToSection("alerts")} className="sidebar-link">Alerts</a></li>
       </ul>
     </div>
   );
