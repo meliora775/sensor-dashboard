@@ -76,7 +76,7 @@ function App() {
   useEffect(() => {
     const fetchSensorData = async () => {
       try {
-        const response = await fetch('http://localhost:5000/api/sensors');
+        const response = await fetch('https://sensor-dashboard-nnhq.onrender.com');
         const data = await response.json();
         
         setSensors(data);
