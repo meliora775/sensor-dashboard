@@ -4,7 +4,7 @@ A real-time sensor monitoring dashboard that displays temperature, pressure, and
 
 ## 🚀 Live Demo
 
-[Add your Vercel link here after deployment]
+[sensor-dashboard-o2ns.vercel.app](https://sensor-dashboard-o2ns.vercel.app)
 
 ## 📋 Features
 
